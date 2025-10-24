@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profissionais da Categoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="Logosf.png" alt="Logo"><span>Contrate <span style="color:var(--primary)">Especialistas</span></span></a>
+      <nav class="nav"><a href="index.html">Início</a></nav>
+    </div>
+  </header>
+
+  <main class="container page">
+    <h1 id="titulo"></h1>
+    <div class="pro-grid" id="lista-profissionais"></div>
+    <p id="mensagem" class="muted"></p>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Precisa de outro serviço? Volte às categorias.</div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const categoriaFiltro = params.get("categoria");
+    const titulo = document.getElementById("titulo");
+    const lista = document.getElementById("lista-profissionais");
+    const mensagem = document.getElementById("mensagem");
+
+    function labelize(key){
+      const map = {
+  'beleza':'Maquiagem',
+  'cabeleireiro':'Cabeleireiro(a)',
+  'frete':'Frete',
+  'baba':'Babá',
+  'idosos':'Cuidado com Idosos',
+  'cozinheira':'Cozinheira',
+  'encanador':'Encanador',
+  'manicure':'Manicure',
+  'limpeza':'Limpeza',
+  'reparos':'Reparos',
+  'entrega':'Entrega',
+  'eletricista':'Eletricista',
+  'montador':'Montador de Móveis',
+  'dedetizacao':'Dedetização',
+  'aulas':'Aulas Particulares',
+  'fotografia':'Fotografia',
+  'tecnico':'Técnico de Informática',
+  'costureira':'Costureira',
+  'animais':'Cuidador de Animais',
+  'personal':'Personal Trainer',
+  'chaveiro':'Chaveiro',
+  'jardinagem':'Jardinagem',
+  'pintura':'Pintor(a)',
+  'carpinteiro':'Carpinteiro(a)',
+  'motorista':'Motorista',
+  'design':'Designer Gráfico',
+  'traducoes':'Traduções',
+  'massagista':'Massagista',
+  'psicologo':'Psicólogo(a)',
+  'medico':'Médico(a)',
+};
+
+      return map[key] || key.charAt(0).toUpperCase() + key.slice(1);
+    }
+    
+    // Mostra o título da categoria
+    if (categoriaFiltro) {
+        titulo.textContent = `Profissionais de ${labelize(categoriaFiltro)}`;
+    } else {
+        titulo.textContent = `Todos os Profissionais`;
+    }
+
+    // Função para buscar e exibir os profissionais
+    async function carregarProfissionais() {
+        try {
+            const response = await fetch('get_profissionais.php');
+            const profissionais = await response.json();
+            
+            if (profissionais.length === 0) {
+                mensagem.textContent = "Nenhum profissional cadastrado ainda.";
+                return;
+            }
+
+            // Filtra os profissionais pela categoria, se houver
+            const profissionaisFiltrados = categoriaFiltro
+                ? profissionais.filter(p => p.categoria === categoriaFiltro)
+                : profissionais;
+
+            if (profissionaisFiltrados.length === 0) {
+                mensagem.textContent = "Nenhum profissional cadastrado nesta categoria.";
+                return;
+            }
+
+            // Cria um card para cada profissional filtrado
+            profissionaisFiltrados.forEach(prof => {
+                const card = document.createElement("div");
+                card.className = "pro-card";
+                card.innerHTML = `
+                    <img src="${prof.foto}" alt="${prof.nome}" onerror="this.src='https://via.placeholder.com/140'">
+                    <h3>${prof.nome}</h3>
+                    <p style="color:var(--muted);font-size:14px">${prof.descricao}</p>
+                    <a href="detalhes.html?email=${encodeURIComponent(prof.email)}" class="btn">Ver detalhes</a>
+                `;
+                lista.appendChild(card);
+            });
+
+        } catch (error) {
+            console.error('Erro ao carregar profissionais:', error);
+            mensagem.textContent = "Erro ao carregar os profissionais. Tente novamente mais tarde.";
+        }
+    }
+
+    // Chama a função ao carregar a página
+    carregarProfissionais();
+  </script>
+</body>
+</html>

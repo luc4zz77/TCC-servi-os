@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Detalhes do Profissional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="Logosf.png" alt="Logo">
+        <span>Contrate <span style="color:var(--primary)">Especialistas</span></span>
+      </a>
+      <nav class="nav"><a href="#" onclick="voltar(event)">← Voltar</a></nav>
+    </div>
+  </header>
+
+  <main class="detail-wrap">
+    <div class="detail-card">
+      <img id="imagem" src="" alt="Foto do profissional" />
+      <h2 id="nome"></h2>
+      <p class="categoria-label" id="categoria"></p>
+      <p id="descricao" class="descricao"></p>
+
+      <div class="extra-info">
+        <h3>Informações Adicionais</h3>
+        <ul class="detail-list">
+          <li><strong>Cidade:</strong> <span id="localizacao">Cidade</span></li>
+          <li><strong>Contato:</strong> <span id="contato">Disponível após contratação</span></li>
+          <li><strong>Experiência:</strong> <span id="experiencia">3+ anos na área</span></li>
+        </ul>
+      </div>
+
+      <div class="detail-actions">
+        <a id="contratar" class="btn">✨ Contrate-me</a>
+        <button class="btn-outline" onclick="voltar()">Voltar</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2025 Contrate Especialistas — Todos os direitos reservados.</div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const emailProfissional = params.get("email");
+
+    async function carregarDetalhesProfissional() {
+      if (!emailProfissional) {
+        document.getElementById("nome").textContent = "Profissional não encontrado.";
+        return;
+      }
+      
+      try {
+        const response = await fetch(`get_detalhes_profissional.php?email=${emailProfissional}`);
+        const prof = await response.json();
+
+        if (prof.error) {
+          document.getElementById("nome").textContent = "Erro ao carregar os dados.";
+          console.error(prof.error);
+          return;
+        }
+
+        document.getElementById("imagem").src = prof.foto || "https://via.placeholder.com/140";
+        document.getElementById("nome").textContent = prof.nome;
+        document.getElementById("categoria").textContent = "Especialista em " + prof.categoria;
+        document.getElementById("descricao").textContent = prof.descricao;
+        
+        // Atualiza as informações adicionais
+        document.getElementById("localizacao").textContent = prof.localizacao;
+        document.getElementById("contato").textContent = prof.telefone;
+        document.getElementById("experiencia").textContent = prof.experiencia + " anos de experiência";
+
+        document.getElementById("contratar").href = `contratar.html?nome=${encodeURIComponent(prof.nome)}&categoria=${encodeURIComponent(prof.categoria)}`;
+
+      } catch (error) {
+        console.error('Erro ao carregar detalhes:', error);
+        document.getElementById("nome").textContent = "Erro ao carregar os dados do profissional.";
+      }
+    }
+
+    carregarDetalhesProfissional();
+
+    function voltar(e){
+      if(e) e.preventDefault();
+      history.back();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contratar Profissional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="Logosf.png" alt="Logo">
+        <span>Contrate <span style="color:var(--primary)">Especialistas</span></span>
+      </a>
+      <nav class="nav"><a id="voltar-link" href="#">← Voltar</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <form class="form" id="form-contrato">
+      <h2>Contratar <span id="profissional-nome">Profissional</span></h2>
+
+      <label for="nomeUsuario">Seu nome</label>
+      <input type="text" id="nomeUsuario" placeholder="Digite seu nome completo" required />
+
+      <label for="email">Seu e-mail</label>
+      <input type="email" id="email" placeholder="exemplo@email.com" required />
+
+      <label for="telefone">Seu telefone</label>
+      <input type="tel" id="telefone" placeholder="(00) 00000-0000" pattern="[0-9]{10,11}" required />
+
+      <label for="mensagem">Mensagem</label>
+      <textarea id="mensagem" rows="4" placeholder="Gostaria de contratar você para..."></textarea>
+
+      <button class="btn" type="submit">✨ Enviar Solicitação</button>
+      <p id="feedback" class="muted" style="margin-top:10px;display:none;"></p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Em breve você receberá retorno do profissional.</div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const nomeProf = params.get("nome") || "Profissional";
+    const categoria = params.get("categoria") || "geral";
+    document.getElementById("profissional-nome").textContent = decodeURIComponent(nomeProf);
+    document.getElementById("voltar-link").href = `detalhes.html?nome=${encodeURIComponent(nomeProf)}&categoria=${encodeURIComponent(categoria)}`;
+
+    const form = document.getElementById("form-contrato");
+    const feedback = document.getElementById("feedback");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Simulação de envio
+      feedback.textContent = "✅ Solicitação enviada com sucesso! O profissional será notificado.";
+      feedback.style.color = "green";
+      feedback.style.display = "block";
+
+      // Redireciona para home depois de alguns segundos
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 2500);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastrar Usuário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><img src="Logosf.png" alt="Logo"><span>Contrate <span style="color:var(--primary)">Especialistas</span></span></a>
+      <nav class="nav"><a href="index.html">Início</a></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <form class="form" id="cadastro-form">
+      <h2>Criar uma conta</h2>
+      <label for="email">E-mail</label>
+      <input type="email" id="email" required />
+      <label for="senha">Crie uma senha</label>
+      <input type="password" id="senha" required />
+      <button class="btn" type="submit">Cadastrar</button>
+      <p style="text-align: center; margin-top: 10px;">Já tem uma conta? <a href="login.html">Entrar</a></p>
+    </form>
+  </main>
+
+  <footer class="footer"><div class="container">© 2025 Contrate Especialistas — Todos os direitos reservados.</div></footer>
+
+  <script>
+    document.getElementById("cadastro-form").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const senha = document.getElementById("senha").value;
+      
+      fetch('cadastrar_usuario.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, senha })
+      })
+      .then(response => response.json())
+      .then(data => {
+        alert(data.message);
+        if (data.message.includes("sucesso")) {
+          window.location.href = "login.html";
+        }
+      })
+      .catch(error => {
+        console.error('Erro:', error);
+        alert('Ocorreu um erro de conexão. Verifique o console para mais detalhes.');
+      });
+    });
+  </script>
+</body>
+</html>

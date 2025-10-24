@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contrate Especialistas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="Logosf.png" alt="Logo">
+        <span>Contrate <span style="color:var(--primary)">Especialistas</span></span>
+      </a>
+      <nav class="nav" id="main-nav">
+        <a href="cadastro.html">Seja um profissional</a>
+        <a href="como-funciona.html">Como funciona?</a>
+        <a href="login.html">Entrar</a>
+        <button class="btn" onclick="window.location.href='cadastro.html'">Começar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Mais de dezenas de serviços em um só lugar</h1>
+          <p>Encontre profissionais e contrate serviços para tudo o que precisar, com rapidez e segurança.</p>
+          <div class="search-wrap">
+            <div class="search-bar">
+              <input id="busca" type="text" placeholder="O que você precisa?" />
+              <button id="btnBuscar" class="btn">Buscar</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-figure">
+          <img src="Logo.png" alt="Profissional">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Categorias populares</h2>
+        <div class="grid" id="grid-categorias"></div>
+      </div>
+    </section>
+
+    <section class="funcionarios-do-mes">
+      <div class="container">
+        <h2>Profissionais do Mês</h2>
+        <div class="destaques-grid" id="destaques-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2025 Contrate Especialistas — Todos os direitos reservados.</div>
+  </footer>
+
+  <script>
+    function logout() {
+      localStorage.removeItem('isLoggedIn');
+      window.location.reload();
+    }
+
+    function atualizarCabecalho() {
+      const navElement = document.getElementById('main-nav');
+      const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+
+      if (isLoggedIn) {
+        navElement.innerHTML = `
+          <a href="cadastro.html">Cadastrar profissional</a>
+          <a href="como-funciona.html">Como funciona?</a>
+          <button class="btn" onclick="logout()">Sair</button>
+        `;
+      } else {
+        navElement.innerHTML = `
+          <a href="cadastro.html">Seja um profissional</a>
+          <a href="como-funciona.html">Como funciona?</a>
+          <a href="login.html">Entrar</a>
+          <button class="btn" onclick="window.location.href='cadastro.html'">Começar</button>
+        `;
+      }
+    }
+    window.onload = atualizarCabecalho;
+
+    const categorias = [
+      { key:'beleza', label:'Maquiagem', icon:'https://img.icons8.com/ios-filled/50/user-female.png' },
+      { key:'cabeleireiro', label:'Cabeleireiro(a)', icon:'https://img.icons8.com/ios-filled/50/scissors.png' },
+      { key:'frete', label:'Frete', icon:'https://img.icons8.com/ios-filled/50/delivery.png' },
+      { key:'baba', label:'Babá', icon:'https://img.icons8.com/ios-filled/50/baby.png' },
+      { key:'idosos', label:'Cuidado com Idosos', icon:'https://img.icons8.com/ios-filled/50/elderly-person.png' },
+      { key:'cozinheira', label:'Cozinheira', icon:'https://img.icons8.com/ios-filled/50/chef-hat.png' },
+      { key:'encanador', label:'Encanador', icon:'https://img.icons8.com/ios-filled/50/plumber.png' },
+      { key:'manicure', label:'Manicure', icon:'https://img.icons8.com/ios-filled/50/nail-polish.png' },
+      { key:'limpeza', label:'Limpeza', icon:'https://img.icons8.com/ios-filled/50/cleaning-a-surface.png' },
+      { key:'reparos', label:'Reparos', icon:'https://img.icons8.com/ios-filled/50/maintenance.png' },
+      { key:'entrega', label:'Entrega', icon:'https://img.icons8.com/ios-filled/50/shipped.png' },
+      { key:'eletricista', label:'Eletricista', icon:'https://img.icons8.com/ios-filled/50/light-on.png' },
+      { key:'montador', label:'Montador de Móveis', icon:'https://img.icons8.com/ios-filled/50/furniture.png' },
+      { key:'dedetizacao', label:'Dedetização', icon:'https://img.icons8.com/ios-filled/50/bug.png' },
+      { key:'aulas', label:'Aulas Particulares', icon:'https://img.icons8.com/ios-filled/50/teacher.png' },
+      { key:'fotografia', label:'Fotografia', icon:'https://img.icons8.com/ios-filled/50/camera.png' },
+      { key:'tecnico', label:'Técnico de Informática', icon:'https://img.icons8.com/ios-filled/50/computer-support.png' },
+      { key:'costureira', label:'Costureira', icon:'https://img.icons8.com/ios-filled/50/sewing-machine.png' },
+      { key:'animais', label:'Cuidador de Animais', icon:'https://img.icons8.com/ios-filled/50/dog.png' },
+      { key:'personal', label:'Personal Trainer', icon:'https://img.icons8.com/ios-filled/50/dumbbell.png' },
+      { key:'chaveiro', label:'Chaveiro', icon:'https://img.icons8.com/ios-filled/50/key.png' },
+      { key:'jardinagem', label:'Jardinagem', icon:'https://img.icons8.com/ios-filled/50/flower.png' },
+      { key:'pintura', label:'Pintor(a)', icon:'https://img.icons8.com/ios-filled/50/paint-brush.png' },
+      { key:'carpinteiro', label:'Carpinteiro(a)', icon:'https://img.icons8.com/ios-filled/50/saw.png' },
+      { key:'motorista', label:'Motorista', icon:'https://img.icons8.com/ios-filled/50/car.png' },
+      { key:'design', label:'Designer Gráfico', icon:'https://img.icons8.com/ios-filled/50/design.png' },
+      { key:'traducoes', label:'Traduções', icon:'https://img.icons8.com/ios-filled/50/translation.png' },
+      { key:'massagista', label:'Massagista', icon:'https://img.icons8.com/ios-filled/50/massage.png' },
+      { key:'psicologo', label:'Psicólogo(a)', icon:'https://img.icons8.com/ios-filled/50/brain.png' },
+      { key:'medico', label:'Médico(a)', icon:'https://img.icons8.com/ios-filled/50/stethoscope.png' },
+    ];
+
+    const grid = document.getElementById('grid-categorias');
+    grid.innerHTML = categorias.map(c => (
+      `<a class="card" href="catalogo.html?categoria=${c.key}">
+        <img src="${c.icon}" alt="${c.label}"><p>${c.label}</p>
+      </a>`
+    )).join("");
+
+    // Busca com botão ou Enter
+    function executarBusca() {
+      const q = (document.getElementById('busca').value || '').toLowerCase();
+      if (q) {
+        window.location.href = `catalogo.html?categoria=${encodeURIComponent(q)}`;
+      }
+    }
+    document.getElementById('btnBuscar').addEventListener('click', executarBusca);
+    document.getElementById('busca').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') executarBusca();
+    });
+  </script>
+
+  <script>
+    const destaques = [
+      {
+        nome: "Ana Paula",
+        foto: "https://images.unsplash.com/photo-1542845642-132d7210e75a?q=80&w=1470&auto=format&fit=crop",
+        categoria: "Cabeleireiro",
+        estrelas: 5,
+        comentario: "A Ana é super talentosa e atenciosa! Meu cabelo ficou incrível. Recomendo muito!",
+      },
+      {
+        nome: "João Lima",
+        foto: "https://images.unsplash.com/photo-1592631525048-289b4b0e9b97?q=80&w=1471&auto=format&fit=crop",
+        categoria: "Encanador",
+        estrelas: 4,
+        comentario: "Rápido e eficiente! Resolveu o vazamento do meu banheiro em poucos minutos. Ótimo serviço.",
+      },
+      {
+        nome: "Maria Silva",
+        foto: "https://images.unsplash.com/photo-1629864222384-5f532a85e824?q=80&w=1374&auto=format&fit=crop",
+        categoria: "Limpeza",
+        estrelas: 5,
+        comentario: "A Maria faz um trabalho impecável! Minha casa ficou brilhando. Pontual e muito profissional.",
+      },
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const containerDestaques = document.getElementById('destaques-container');
+      if (containerDestaques) {
+        destaques.forEach(pro => {
+          const card = document.createElement('div');
+          card.className = 'destaque-card';
+          card.innerHTML = `
+            <img src="${pro.foto}" alt="Foto de ${pro.nome}" />
+            <div class="info">
+              <h3>${pro.nome}</h3>
+              <p class="categoria">${pro.categoria}</p>
+              <div class="estrelas">${'★'.repeat(pro.estrelas)}</div>
+              <p class="comentario">"${pro.comentario}"</p>
+            </div>
+          `;
+          containerDestaques.appendChild(card);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
